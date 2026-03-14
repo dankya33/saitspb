@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ПрофНавигатор СПб</title>
+  <style>
+    :root {
+      --bg: #f5faf6;
+      --card: #ffffff;
+      --dark: #143d2b;
+      --mid: #24543f;
+      --soft: #dcebe2;
+      --accent: #2f6b4f;
+      --text: #183126;
+      --muted: #60796d;
+      --shadow: 0 10px 28px rgba(20, 61, 43, 0.08);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245, 250, 246, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--soft);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .brand-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      padding: 10px 16px;
+      border: 1px solid var(--soft);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--dark);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .hero {
+      padding: 48px 0 24px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 10px 16px;
+      border: 1px solid var(--soft);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(34px, 5vw, 60px);
+      line-height: 1.08;
+      margin: 18px 0;
+      color: var(--dark);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 720px;
+    }
+
+    .btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 20px;
+      border-radius: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--dark);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--dark);
+      border: 1px solid var(--soft);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--soft);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .mini-card {
+      background: var(--bg);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .mini-card h3 {
+      margin: 0 0 8px;
+      color: var(--dark);
+      font-size: 16px;
+    }
+
+    .mini-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding: 18px 0 8px;
+    }
+
+    .stat-card { padding: 22px; }
+    .stat-card strong {
+      display: block;
+      font-size: 26px;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    section { padding: 54px 0; }
+
+    .section-top {
+      margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .section-title {
+      margin: 10px 0 10px;
+      color: var(--dark);
+      font-size: clamp(28px, 3.2vw, 42px);
+      line-height: 1.15;
+    }
+
+    .section-subtitle {
+      margin: 0;
+      max-width: 850px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .test-wrap { padding: 26px; }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .progress-bar {
+      width: 320px;
+      max-width: 100%;
+      height: 12px;
+      background: var(--soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar > div {
+      height: 100%;
+      background: var(--accent);
+      width: 0;
+      transition: width 0.3s ease;
+    }
+
+    .question {
+      border: 1px solid var(--soft);
+      border-radius: 22px;
+      padding: 18px;
+      margin-top: 16px;
+      background: #fff;
+    }
+
+    .question-title {
+      margin: 0 0 14px;
+      font-size: 20px;
+      color: var(--dark);
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .option {
+      text-align: left;
+      border: 1px solid var(--soft);
+      border-radius: 18px;
+      padding: 14px;
+      background: white;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.2s ease;
+    }
+
+    .option.active {
+      background: #edf5f0;
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgba(20, 61, 43, 0.08);
+    }
+
+    .result-grid,
+    .profession-grid,
+    .uni-grid,
+    .tips-grid,
+    .footer-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .result-grid { grid-template-columns: 1.25fr 0.75fr; }
+    .profession-grid { grid-template-columns: repeat(2, 1fr); }
+    .uni-grid { grid-template-columns: repeat(4, 1fr); }
+    .tips-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1.1fr 0.9fr; align-items: center; }
+
+    .result-box, .score-box, .profession-card, .tip-box, .footer-box { padding: 24px; }
+
+    .specialty-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .specialty-card {
+      background: var(--bg);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .specialty-card h4,
+    .profession-card h3,
+    .tip-box h3,
+    .result-box h3,
+    .score-box h3,
+    .footer-box h3 {
+      margin: 0;
+      color: var(--dark);
+    }
+
+    .muted { color: var(--muted); }
+
+    .bars { margin-top: 18px; display: grid; gap: 14px; }
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .bar-track {
+      height: 12px;
+      background: var(--soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--soft);
+      background: white;
+      color: var(--dark);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .filter-btn.active {
+      background: var(--dark);
+      color: white;
+    }
+
+    .profession-card .specialty-card { margin-top: 12px; }
+
+    .uni-card {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .uni-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .uni-content { padding: 18px; }
+    .uni-content h3 { margin: 0 0 10px; color: var(--dark); font-size: 20px; }
+    .uni-content ul { padding-left: 18px; margin: 14px 0 0; color: var(--muted); }
+    .uni-content li { margin-bottom: 8px; }
+
+    .site-btn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--dark);
+      color: white;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .note-box {
+      margin-top: 14px;
+      padding: 14px;
+      background: var(--bg);
+      border-radius: 18px;
+    }
+
+    .steps-box {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .step-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--bg);
+      text-align: center;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 1100px) {
+      .hero,
+      .result-grid,
+      .footer-grid,
+      .profession-grid,
+      .uni-grid,
+      .tips-grid,
+      .specialty-grid,
+      .hero-card,
+      .stats,
+      .options {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .uni-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .hero-card,
+      .stats,
+      .result-grid,
+      .profession-grid,
+      .uni-grid,
+      .tips-grid,
+      .specialty-grid,
+      .options,
+      .footer-grid,
+      .steps-box {
+        grid-template-columns: 1fr;
+      }
+
+      .test-wrap,
+      .result-box,
+      .score-box,
+      .profession-card,
+      .tip-box,
+      .footer-box {
+        padding: 18px;
+      }
+
+      .question-title { font-size: 18px; }
+      .header-inner { align-items: flex-start; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div>
+        <div class="brand-title">ПрофНавигатор СПб</div>
+        <div class="brand-subtitle">Для учеников 11 классов Санкт-Петербурга</div>
+      </div>
+      <nav class="nav">
+        <a href="#hero">Главная</a>
+        <a href="#test">Тест</a>
+        <a href="#professions">Профессии</a>
+        <a href="#universities">Вузы</a>
+        <a href="#ege">ЕГЭ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="container hero">
+      <div>
+        <div class="badge">11 класс • Санкт-Петербург • ЕГЭ • Поступление</div>
+        <h1>Выбери профессию и конкретную специальность</h1>
+        <p>
+          Этот сайт помогает ученикам 11 классов Санкт-Петербурга понять свои интересы, пройти профориентационный тест,
+          увидеть реальные специальности, узнать подходящие вузы города и лучше подготовиться к ЕГЭ и поступлению.
+        </p>
+        <div class="btns">
+          <a class="btn btn-primary" href="#test">Пройти тест</a>
+          <a class="btn btn-secondary" href="#universities">Посмотреть вузы СПб</a>
+        </div>
+      </div>
+
+      <div class="card hero-card">
+        <div class="mini-card">
+          <h3>Зачем нужна профориентация?</h3>
+          <p>Чтобы выбрать будущее осознанно и понять, какие специальности реально подходят именно тебе.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Что учитывает сайт?</h3>
+          <p>Интересы, склонности, российскую систему поступления, ЕГЭ и вузы Санкт-Петербурга.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Что будет после теста?</h3>
+          <p>Не просто направление, а конкретные специальности, ЕГЭ и примеры вузов города.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Для кого это?</h3>
+          <p>Для школьников 16–18 лет, которые выбирают вуз и профессию после 11 класса.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="stats">
+        <div class="card stat-card">
+          <strong>12 вопросов</strong>
+          <span class="muted">Короткий тест без лишней теории</span>
+        </div>
+        <div class="card stat-card">
+          <strong>6 профилей</strong>
+          <span class="muted">IT, медицина, экономика, инженерия, дизайн, гуманитарная сфера</span>
+        </div>
+        <div class="card stat-card">
+          <strong>Точный результат</strong>
+          <span class="muted">Специальности, вузы Петербурга и ориентир по ЕГЭ</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="test">
+      <div class="container">
+        <div class="section-top">
+          <div class="eyebrow">Онлайн-тест</div>
+          <h2 class="section-title">Определи свои склонности и интересы</h2>
+          <p class="section-subtitle">Ответь на 12 вопросов. После прохождения ты получишь не только общее направление, но и конкретные специальности с примерами вузов Санкт-Петербурга.</p>
+        </div>
+
+        <div class="card test-wrap">
+          <div class="progress-row">
+            <div>
+              <strong style="font-size:20px; color: var(--dark);">Прогресс теста</strong><br>
+              <span class="muted"><span id="answered-count">0</span> из 12 вопросов</span>
+            </div>
+            <div class="progress-bar"><div id="progress-fill"></div></div>
+          </div>
+          <div id="questions"></div>
+          <div class="btns">
+            <button id="show-result" class="btn btn-primary">Показать результат</button>
+            <span id="test-hint" class="muted">Чтобы увидеть результат, ответь на все 12 вопросов.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="result-section" class="hidden">
+      <div class="container">
+        <div class="section-top">
+          <div class="eyebrow">Результат</div>
+          <h2 class="section-title" id="result-title"></h2>
+          <p class="section-subtitle" id="result-subtitle"></p>
+        </div>
+
+        <div class="result-grid">
+          <div class="card result-box">
+            <h3>Рекомендуемые специальности</h3>
+            <p class="muted" id="result-description"></p>
+            <div id="result-specialties" class="specialty-grid"></div>
+          </div>
+
+          <div class="card score-box">
+            <h3>Твои баллы по профилям</h3>
+            <div id="score-bars" class="bars"></div>
+            <div class="note-box">
+              <strong style="color: var(--dark);">Ещё можно рассмотреть</strong>
+              <div id="second-profile" style="margin-top: 8px;"></div>
+              <ul id="second-specialties" class="muted"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="professions">
+      <div class="container">
+        <div class="section-top">
+          <div class="eyebrow">Профессии и специальности</div>
+          <h2 class="section-title">Изучи основные направления</h2>
+          <p class="section-subtitle">Ниже — популярные сферы, подходящие специальности и примеры того, куда можно двигаться после 11 класса в Санкт-Петербурге.</p>
+        </div>
+
+        <div class="filter-row" id="filters"></div>
+        <div id="profession-grid" class="profession-grid"></div>
+      </div>
+    </section>
+
+    <section id="universities">
+      <div class="container">
+        <div class="section-top">
+          <div class="eyebrow">Вузы Санкт-Петербурга</div>
+          <h2 class="section-title">Где можно учиться после 11 класса</h2>
+          <p class="section-subtitle">Подборка вузов города, их официальные сайты и примеры направлений обучения.</p>
+        </div>
+        <div id="uni-grid" class="uni-grid"></div>
+      </div>
+    </section>
+
+    <section id="ege">
+      <div class="container">
+        <div class="section-top">
+          <div class="eyebrow">ЕГЭ и поступление</div>
+          <h2 class="section-title">Как подготовиться без лишнего стресса</h2>
+          <p class="section-subtitle">План действий для 11-классника, который хочет выбрать специальность, сдать ЕГЭ и подать документы в вузы Петербурга осознанно.</p>
+        </div>
+
+        <div class="tips-grid">
+          <div class="card tip-box">
+            <h3>Советы по подготовке к ЕГЭ</h3>
+            <ul>
+              <li>Сначала выбери 2–3 возможные специальности, а уже потом сверяй нужные ЕГЭ.</li>
+              <li>Для IT и инженерии чаще важны профильная математика, информатика, физика; для медицины — химия и биология; для экономики — математика и обществознание.</li>
+              <li>Решай варианты регулярно и отслеживай слабые темы, а не только общий балл.</li>
+              <li>Используй пробники и таймер, чтобы привыкнуть к формату экзамена.</li>
+              <li>Проверяй вступительные испытания и минимальные баллы на сайтах вузов заранее.</li>
+            </ul>
+          </div>
+
+          <div class="card tip-box">
+            <h3>План поступления</h3>
+            <ol>
+              <li>Определи свои сильные стороны и интересы — начни с теста.</li>
+              <li>Выбери конкретные специальности, а не только широкую сферу.</li>
+              <li>Составь список вузов: амбициозные, реалистичные и запасные варианты.</li>
+              <li>Сверь предметы ЕГЭ, индивидуальные достижения и творческие испытания.</li>
+              <li>Следи за сроками приёмной кампании и заранее подготовь документы.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="card footer-box">
+          <div class="footer-grid">
+            <div>
+              <h3 style="font-size: 32px;">Главная идея</h3>
+              <p class="muted">Профориентация — это не выбор «раз и навсегда», а способ лучше понять себя. Чем раньше школьник увидит свои сильные стороны, реальные специальности и требования вузов, тем легче будет выбрать путь после 11 класса.</p>
+            </div>
+            <div class="steps-box">
+              <div class="step-card">Сначала интересы</div>
+              <div class="step-card">Потом специальность</div>
+              <div class="step-card">Затем ЕГЭ</div>
+              <div class="step-card">И только после — список вузов</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        text: 'Что тебе интереснее делать чаще всего?',
+        options: [
+          ['Решать задачи, писать код, разбираться в технологиях', 'it'],
+          ['Помогать людям и изучать здоровье человека', 'medicine'],
+          ['Считать, анализировать деньги и рынок', 'economics'],
+          ['Собирать, проектировать, понимать, как всё устроено', 'engineering'],
+          ['Придумывать визуалы, стили, интерфейсы', 'design'],
+          ['Объяснять, общаться, работать с людьми и текстами', 'humanities'],
+        ],
+      },
+      {
+        text: 'Какой школьный предмет тебе ближе?',
+        options: [
+          ['Информатика', 'it'],
+          ['Биология', 'medicine'],
+          ['Обществознание / математика', 'economics'],
+          ['Физика', 'engineering'],
+          ['ИЗО / черчение / проекты', 'design'],
+          ['История / литература / языки', 'humanities'],
+        ],
+      },
+      {
+        text: 'Что тебе ближе в будущем?',
+        options: [
+          ['Создавать цифровые продукты', 'it'],
+          ['Лечить, консультировать, заботиться', 'medicine'],
+          ['Управлять финансами и бизнес-процессами', 'economics'],
+          ['Создавать технику, системы, инфраструктуру', 'engineering'],
+          ['Делать красоту и удобство для людей', 'design'],
+          ['Учить, поддерживать, развивать людей', 'humanities'],
+        ],
+      },
+      {
+        text: 'Какая задача кажется самой интересной?',
+        options: [
+          ['Найти ошибку в программе и исправить её', 'it'],
+          ['Понять симптомы и предложить помощь', 'medicine'],
+          ['Просчитать выгоду проекта', 'economics'],
+          ['Собрать работающую модель или механизм', 'engineering'],
+          ['Оформить проект так, чтобы он запоминался', 'design'],
+          ['Подготовить объяснение сложной темы для других', 'humanities'],
+        ],
+      },
+      {
+        text: 'Какой формат работы тебе больше подходит?',
+        options: [
+          ['Компьютер, логика, проектная команда', 'it'],
+          ['Люди, практика, ответственность', 'medicine'],
+          ['Таблицы, аналитика, решения', 'economics'],
+          ['Лаборатория, производство, чертежи', 'engineering'],
+          ['Студия, макеты, креатив', 'design'],
+          ['Класс, аудитория, коммуникация', 'humanities'],
+        ],
+      },
+      {
+        text: 'Что тебе важнее в профессии?',
+        options: [
+          ['Перспективность и технологии', 'it'],
+          ['Польза для людей', 'medicine'],
+          ['Карьерный рост и управление', 'economics'],
+          ['Практический результат и надёжность', 'engineering'],
+          ['Творческая самореализация', 'design'],
+          ['Смысл, развитие общества и людей', 'humanities'],
+        ],
+      },
+      {
+        text: 'Какая внеурочная активность тебе ближе?',
+        options: [
+          ['Хакатон, олимпиада по информатике', 'it'],
+          ['Волонтёрство в медико-социальных проектах', 'medicine'],
+          ['Бизнес-кейс, школьный стартап', 'economics'],
+          ['Робототехника, инженерный конкурс', 'engineering'],
+          ['Дизайн-проект, конкурс плакатов', 'design'],
+          ['Дебаты, школьная газета, наставничество', 'humanities'],
+        ],
+      },
+      {
+        text: 'Как ты обычно принимаешь решение?',
+        options: [
+          ['Проверяю данные и логику', 'it'],
+          ['Смотрю, кому и как это поможет', 'medicine'],
+          ['Сравниваю риски и выгоду', 'economics'],
+          ['Оцениваю, как это будет работать на практике', 'engineering'],
+          ['Ищу лучший образ и подачу', 'design'],
+          ['Думаю о людях и смысле', 'humanities'],
+        ],
+      },
+      {
+        text: 'Что тебе легче даётся?',
+        options: [
+          ['Осваивать новые программы и сервисы', 'it'],
+          ['Запоминать биологические процессы и факты', 'medicine'],
+          ['Систематизировать информацию и считать', 'economics'],
+          ['Понимать схемы, конструкции, физику процессов', 'engineering'],
+          ['Работать с композицией и стилем', 'design'],
+          ['Писать, говорить, убеждать', 'humanities'],
+        ],
+      },
+      {
+        text: 'Какой результат тебе приносит больше удовольствия?',
+        options: [
+          ['Запущенный сайт, бот или приложение', 'it'],
+          ['Человек получил помощь и поддержку', 'medicine'],
+          ['Проект стал прибыльнее и понятнее', 'economics'],
+          ['Механизм, устройство или система заработали', 'engineering'],
+          ['Получился стильный и удобный проект', 'design'],
+          ['Кто-то понял тему благодаря тебе', 'humanities'],
+        ],
+      },
+      {
+        text: 'Что для тебя звучит интереснее?',
+        options: [
+          ['Искусственный интеллект и программная инженерия', 'it'],
+          ['Лечебное дело и клиническая психология', 'medicine'],
+          ['Экономика, менеджмент, бизнес-информатика', 'economics'],
+          ['Строительство, автоматизация, приборостроение', 'engineering'],
+          ['Графический дизайн и дизайн среды', 'design'],
+          ['Педагогика, психология, социология', 'humanities'],
+        ],
+      },
+      {
+        text: 'Какой формат будущей учёбы тебе ближе?',
+        options: [
+          ['Много практики на компьютере и проектной работы', 'it'],
+          ['Практика, анатомия, клинические дисциплины', 'medicine'],
+          ['Кейсы, исследования рынка, управление', 'economics'],
+          ['Лаборатории, чертежи, расчёты', 'engineering'],
+          ['Портфолио, макеты, визуальные концепции', 'design'],
+          ['Коммуникация, практика с людьми, тексты', 'humanities'],
+        ],
+      }
+    ];
+
+    const professions = {
+      it: {
+        title: 'IT и цифровые технологии',
+        description: 'Подходит тем, кто любит логику, технологии, компьютеры и создание цифровых продуктов.',
+        specialties: [
+          { name: 'Программная инженерия', exams: 'ЕГЭ: профильная математика, русский язык, информатика или физика', universities: ['Университет ИТМО', 'СПбПУ Петра Великого', 'СПбГЭТУ «ЛЭТИ»'] },
+          { name: 'Информатика и вычислительная техника', exams: 'ЕГЭ: профильная математика, русский язык, информатика или физика', universities: ['Университет ИТМО', 'СПбГЭТУ «ЛЭТИ»', 'СПбПУ Петра Великого'] },
+          { name: 'Информационные системы и технологии', exams: 'ЕГЭ: профильная математика, русский язык, информатика или физика', universities: ['СПбГАСУ', 'Университет ИТМО', 'СПбПУ Петра Великого'] },
+        ]
+      },
+      medicine: {
+        title: 'Медицина и здоровье',
+        description: 'Для тех, кто хочет помогать людям, интересуется биологией, психологией и медицинской практикой.',
+        specialties: [
+          { name: 'Лечебное дело', exams: 'ЕГЭ: химия, русский язык, биология', universities: ['ПСПбГМУ им. акад. И. П. Павлова', 'СПбГУ'] },
+          { name: 'Клиническая психология', exams: 'ЕГЭ: биология, русский язык, обществознание', universities: ['ПСПбГМУ им. акад. И. П. Павлова', 'РГПУ им. А. И. Герцена'] },
+          { name: 'Высшее сестринское образование', exams: 'ЕГЭ: биология, русский язык, химия или обществознание', universities: ['ПСПбГМУ им. акад. И. П. Павлова'] },
+        ]
+      },
+      economics: {
+        title: 'Экономика, бизнес и управление',
+        description: 'Подходит тем, кому нравятся аналитика, финансы, управление, предпринимательство и работа с данными.',
+        specialties: [
+          { name: 'Экономика', exams: 'ЕГЭ: профильная математика, русский язык, обществознание или история/иностранный язык', universities: ['СПбГЭУ', 'СПбГУ', 'Университет ИТМО'] },
+          { name: 'Менеджмент', exams: 'ЕГЭ: профильная математика, русский язык, обществознание', universities: ['СПбГЭУ', 'СПбГУ'] },
+          { name: 'Бизнес-информатика', exams: 'ЕГЭ: профильная математика, русский язык, обществознание или информатика', universities: ['Университет ИТМО', 'СПбГЭУ'] },
+        ]
+      },
+      engineering: {
+        title: 'Инженерия и технические направления',
+        description: 'Для тех, кто любит физику, конструкции, проектирование, технику и реальные прикладные задачи.',
+        specialties: [
+          { name: 'Мехатроника и робототехника', exams: 'ЕГЭ: профильная математика, русский язык, физика или информатика', universities: ['Университет ИТМО', 'СПбПУ Петра Великого'] },
+          { name: 'Строительство', exams: 'ЕГЭ: профильная математика, русский язык, физика или информатика', universities: ['СПбГАСУ', 'СПбПУ Петра Великого'] },
+          { name: 'Автоматизация технологических процессов и производств', exams: 'ЕГЭ: профильная математика, русский язык, физика или информатика', universities: ['Университет ИТМО', 'СПбПУ Петра Великого'] },
+        ]
+      },
+      design: {
+        title: 'Дизайн и креативные индустрии',
+        description: 'Подходит тем, кто мыслит визуально, любит эстетику, интерфейсы, брендинг и творческие проекты.',
+        specialties: [
+          { name: 'Дизайн', exams: 'ЕГЭ: русский язык, литература или обществознание + творческие испытания в вузе', universities: ['Университет ИТМО', 'СПбГУ', 'СПбГАСУ'] },
+          { name: 'Графический дизайн', exams: 'ЕГЭ: русский язык, литература + творческое испытание', universities: ['СПбГУ', 'Университет ИТМО'] },
+          { name: 'Дизайн архитектурной среды', exams: 'ЕГЭ: русский язык, профильная математика или литература + творческие испытания', universities: ['СПбГАСУ'] },
+        ]
+      },
+      humanities: {
+        title: 'Гуманитарные и педагогические направления',
+        description: 'Для тех, кто любит общение, тексты, обучение, психологию, помощь людям и социальные проекты.',
+        specialties: [
+          { name: 'Психолого-педагогическое образование', exams: 'ЕГЭ: русский язык, обществознание, биология или математика', universities: ['РГПУ им. А. И. Герцена'] },
+          { name: 'Педагогическое образование', exams: 'ЕГЭ зависят от профиля: обычно русский язык + обществознание/история/математика/иностранный язык', universities: ['РГПУ им. А. И. Герцена'] },
+          { name: 'Социология', exams: 'ЕГЭ: русский язык, обществознание, математика или история', universities: ['РГПУ им. А. И. Герцена', 'СПбГУ'] },
+        ]
+      }
+    };
+
+    const categoryNames = {
+      it: 'IT',
+      medicine: 'Медицина',
+      economics: 'Экономика',
+      engineering: 'Инженерия',
+      design: 'Дизайн',
+      humanities: 'Гуманитарное направление'
+    };
+
+    const universities = [
+      {
+        name: 'Университет ИТМО',
+        website: 'https://itmo.ru/',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/5/52/ITMO_University_building.jpg',
+        directions: ['Программная инженерия', 'Информатика и вычислительная техника', 'Мехатроника и робототехника', 'Экономика', 'Дизайн']
+      },
+      {
+        name: 'СПбПУ Петра Великого',
+        website: 'https://www.spbstu.ru/',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/8/8f/Polytechnical_University_Main_Building_SPB.jpg',
+        directions: ['Информатика и вычислительная техника', 'Программная инженерия', 'Строительство', 'Автоматизация технологических процессов и производств', 'Машиностроение']
+      },
+      {
+        name: 'СПбГУ',
+        website: 'https://spbu.ru/',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/2/2f/Saint_Petersburg_State_University_12_Kollegia.jpg',
+        directions: ['Лечебное дело', 'Экономика', 'Менеджмент', 'Графический дизайн', 'Социология']
+      },
+      {
+        name: 'ПСПбГМУ им. акад. И. П. Павлова',
+        website: 'https://www.1spbgmu.ru/',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/2/2c/First_Pavlov_State_Medical_University.jpg',
+        directions: ['Лечебное дело', 'Клиническая психология', 'Высшее сестринское образование']
+      },
+      {
+        name: 'СПбГЭТУ «ЛЭТИ»',
+        website: 'https://etu.ru/',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/8/86/ETU_LETI_main_building.jpg',
+        directions: ['Информатика и вычислительная техника', 'Информационная безопасность', 'Радиотехника', 'Инфокоммуникационные технологии']
+      },
+      {
+        name: 'СПбГЭУ',
+        website: 'https://unecon.ru/',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/1/14/Saint_Petersburg_State_University_of_Economics.jpg',
+        directions: ['Экономика', 'Менеджмент', 'Финансы и кредит', 'Бизнес-информатика']
+      },
+      {
+        name: 'СПбГАСУ',
+        website: 'https://www.spbgasu.ru/',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/b/b5/SPbGASU.jpg',
+        directions: ['Строительство', 'Архитектура', 'Дизайн архитектурной среды', 'Информационные системы и технологии']
+      },
+      {
+        name: 'РГПУ им. А. И. Герцена',
+        website: 'https://www.herzen.spb.ru/',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/a/a1/Herzen_University.jpg',
+        directions: ['Педагогическое образование', 'Психолого-педагогическое образование', 'Клиническая психология', 'Социология']
+      }
+    ];
+
+    let answers = Array(questions.length).fill(null);
+    let activeFilter = 'all';
+
+    const questionsRoot = document.getElementById('questions');
+    const progressFill = document.getElementById('progress-fill');
+    const answeredCount = document.getElementById('answered-count');
+    const resultBtn = document.getElementById('show-result');
+    const resultSection = document.getElementById('result-section');
+    const resultTitle = document.getElementById('result-title');
+    const resultSubtitle = document.getElementById('result-subtitle');
+    const resultDescription = document.getElementById('result-description');
+    const resultSpecialties = document.getElementById('result-specialties');
+    const scoreBars = document.getElementById('score-bars');
+    const secondProfile = document.getElementById('second-profile');
+    const secondSpecialties = document.getElementById('second-specialties');
+    const professionGrid = document.getElementById('profession-grid');
+    const filters = document.getElementById('filters');
+    const uniGrid = document.getElementById('uni-grid');
+
+    function renderQuestions() {
+      questionsRoot.innerHTML = '';
+      questions.forEach((question, index) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'question';
+
+        const title = document.createElement('h3');
+        title.className = 'question-title';
+        title.textContent = `${index + 1}. ${question.text}`;
+        wrap.appendChild(title);
+
+        const options = document.createElement('div');
+        options.className = 'options';
+
+        question.options.forEach(([label, category]) => {
+          const button = document.createElement('button');
+          button.className = 'option';
+          if (answers[index] === category) button.classList.add('active');
+          button.textContent = label;
+          button.addEventListener('click', () => {
+            answers[index] = category;
+            renderQuestions();
+            updateProgress();
+          });
+          options.appendChild(button);
+        });
+
+        wrap.appendChild(options);
+        questionsRoot.appendChild(wrap);
+      });
+    }
+
+    function updateProgress() {
+      const count = answers.filter(Boolean).length;
+      answeredCount.textContent = count;
+      progressFill.style.width = `${(count / questions.length) * 100}%`;
+      document.getElementById('test-hint').style.display = count === questions.length ? 'none' : 'inline';
+    }
+
+    function getScores() {
+      const scores = { it: 0, medicine: 0, economics: 0, engineering: 0, design: 0, humanities: 0 };
+      answers.forEach(answer => { if (answer) scores[answer] += 1; });
+      return scores;
+    }
+
+    function renderResult() {
+      const count = answers.filter(Boolean).length;
+      if (count !== questions.length) {
+        alert('Сначала ответь на все 12 вопросов.');
+        return;
+      }
+
+      const scores = getScores();
+      const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      const top = sorted[0][0];
+      const second = sorted[1][0];
+      const topData = professions[top];
+      const secondData = professions[second];
+
+      resultTitle.textContent = `Тебе особенно подходит: ${topData.title}`;
+      resultSubtitle.textContent = `Второй близкий вариант: ${secondData.title}. Результат показывает склонность, а не окончательный выбор — используй его как ориентир.`;
+      resultDescription.textContent = topData.description;
+
+      resultSpecialties.innerHTML = '';
+      topData.specialties.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'specialty-card';
+        card.innerHTML = `
+          <h4>${item.name}</h4>
+          <p class="muted">${item.exams}</p>
+          <div><strong style="color: var(--accent);">Где смотреть в Санкт-Петербурге:</strong></div>
+          <ul>${item.universities.map(uni => `<li>${uni}</li>`).join('')}</ul>
+        `;
+        resultSpecialties.appendChild(card);
+      });
+
+      scoreBars.innerHTML = '';
+      sorted.forEach(([key, value]) => {
+        const row = document.createElement('div');
+        row.innerHTML = `
+          <div class="bar-label">
+            <span>${categoryNames[key]}</span>
+            <span class="muted">${value}</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(value / questions.length) * 100}%"></div></div>
+        `;
+        scoreBars.appendChild(row);
+      });
+
+      secondProfile.textContent = secondData.title;
+      secondSpecialties.innerHTML = secondData.specialties.map(item => `<li>${item.name}</li>`).join('');
+
+      resultSection.classList.remove('hidden');
+      resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderProfessionFilters() {
+      const all = [['all', 'Все'], ...Object.entries(categoryNames)];
+      filters.innerHTML = '';
+      all.forEach(([key, label]) => {
+        const btn = document.createElement('button');
+        btn.className = `filter-btn ${activeFilter === key ? 'active' : ''}`;
+        btn.textContent = label;
+        btn.addEventListener('click', () => {
+          activeFilter = key;
+          renderProfessionFilters();
+          renderProfessions();
+        });
+        filters.appendChild(btn);
+      });
+    }
+
+    function renderProfessions() {
+      professionGrid.innerHTML = '';
+      const entries = Object.entries(professions).filter(([key]) => activeFilter === 'all' || key === activeFilter);
+      entries.forEach(([key, item]) => {
+        const card = document.createElement('div');
+        card.className = 'card profession-card';
+        const specialties = item.specialties.map(spec => `
+          <div class="specialty-card">
+            <h4>${spec.name}</h4>
+            <p class="muted">${spec.exams}</p>
+            <p><strong>Вузы:</strong> ${spec.universities.join(', ')}</p>
+          </div>
+        `).join('');
+
+        card.innerHTML = `
+          <h3>${item.title}</h3>
+          <p class="muted">${item.description}</p>
+          ${specialties}
+        `;
+        professionGrid.appendChild(card);
+      });
+    }
+
+    function renderUniversities() {
+      uniGrid.innerHTML = '';
+      universities.forEach(university => {
+        const card = document.createElement('div');
+        card.className = 'card uni-card';
+        card.innerHTML = `
+          <img src="${university.image}" alt="${university.name}">
+          <div class="uni-content">
+            <h3>${university.name}</h3>
+            <a class="site-btn" href="${university.website}" target="_blank" rel="noreferrer">Официальный сайт</a>
+            <ul>${university.directions.map(direction => `<li>${direction}</li>`).join('')}</ul>
+          </div>
+        `;
+        uniGrid.appendChild(card);
+      });
+    }
+
+    resultBtn.addEventListener('click', renderResult);
+
+    renderQuestions();
+    updateProgress();
+    renderProfessionFilters();
+    renderProfessions();
+    renderUniversities();
+  </script>
+</body>
+</html>
